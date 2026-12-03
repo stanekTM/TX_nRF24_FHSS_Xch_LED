@@ -17,7 +17,7 @@
 #define MID_CONTROL_VAL  1500
 #define MAX_CONTROL_VAL  2000
 
-// The middle dead zone eliminates random ADC noise (depending on the centering quality of the RC controllers)
+// The middle dead zone eliminates random ADC noise (depending on the centering quality of the RC gimbals)
 #define DEAD_ZONE  10
 
 // Při změně počtu pinů automaticky spočítá RC kanály
