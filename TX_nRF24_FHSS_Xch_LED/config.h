@@ -20,7 +20,7 @@
 // The middle dead zone eliminates random ADC noise (depending on the centering quality of the RC controllers)
 #define DEAD_ZONE  10
 
-// Při změně počtu pinů automaticky spočítá potenciometry
+// Při změně počtu pinů automaticky spočítá RC kanály
 const uint8_t NUM_RC_CHANNELS = sizeof(pot_pins);
 
 // Čtení a kalibrace potenciometrů
