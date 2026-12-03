@@ -15,12 +15,15 @@ Support for DIY RC receivers from this repository [**RX_nRF24_FHSS**](https://gi
   * Slow flashing (800 ms): Low transmitter battery voltage.
 
 ### Calibration
+* RC transmitter off.
 * Hold calibration button, switch RC transmitter on, still holding calibration button move all controls to extremes.
 * Center all controls.
 * Release calibration button (saved to eeprom).
 ### Reversing the stick
+* RC transmitter off.
 * To reverse the desired channel, hold the joystick in the end position and turn on the RC transmitter (saved to eeprom).
-### Fail-Safe
+### Save Fail-Safe mode
+* Normal operation with the RC transmitter switched on.
 * By pressing the calibration button, we saves the Fail-Safe positions for the servos into the receiver.
 
 ## Supported hardware
@@ -28,19 +31,8 @@ Support for DIY RC receivers from this repository [**RX_nRF24_FHSS**](https://gi
 * AVR ATmega328P microcontroller.
 
 ## Transmitter configuration description
+Pin wiring in the [**pins.h**](TX_nRF24_FHSS_Xch_LED/pins.h) file
 ```cpp
-// Setting the transmitter and receiver battery alarm for the status LED
-#define TX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage for the transmitter battery
-#define TX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage for the transmitter battery alarm
-
-#define RX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage for the receiver battery
-#define RX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage for the receiver battery alarm
-
-// Control range (1000 to 2000 us)
-#define MIN_CONTROL_VAL  1000
-#define MID_CONTROL_VAL  1500
-#define MAX_CONTROL_VAL  2000
-
 // Select analog pins for reading the potentiometers (max. 7)
 const uint8_t pot_pins[] = {A0, A1, A2, A3, /*A4, A5, A6*/};
 
@@ -61,4 +53,21 @@ const uint8_t pot_pins[] = {A0, A1, A2, A3, /*A4, A5, A6*/};
 //          MOSI          11
 //          MISO          12
 //          SCK           13
+```
+Other configurations in the [**config.h**](TX_nRF24_FHSS_Xch_LED/config.h) file
+```cpp
+// Setting the transmitter and receiver battery alarm for the status LED
+#define TX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage for the transmitter battery
+#define TX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage for the transmitter battery alarm
+
+#define RX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage for the receiver battery
+#define RX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage for the receiver battery alarm
+
+// Control range (1000 to 2000 us)
+#define MIN_CONTROL_VAL  1000
+#define MID_CONTROL_VAL  1500
+#define MAX_CONTROL_VAL  2000
+
+// The middle dead zone eliminates random ADC noise (depending on the centering quality of the RC controllers)
+#define DEAD_ZONE  10
 ```

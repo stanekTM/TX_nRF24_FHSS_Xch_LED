@@ -1,0 +1,43 @@
+#ifndef __radio_h__
+#define __radio_h__
+
+#include <Arduino.h>
+#include <stdint.h>
+#include <RF24.h> // Ovladač bezdrátového čipu nRF24L01+ (v1.4.11 nebo novější)
+#include "pins.h"
+
+// Inicializace rádiového čipu nRF24L01+
+RF24 radio(PIN_CE, PIN_CSN);
+
+// Unikátní RF adresa max. 5 bajtů (číslo nebo znak). Musí být stejná i v přijímači
+const uint8_t rf_address[] = "jirka";
+
+// 4 silné RF kanály (mimo hlavní WiFi frekvence)
+const uint8_t rf_channels[] = {12, 40, 76, 88};
+uint8_t fhss_index = 0; // Ukazatel na aktuálně používaný RF kanál z tabulky
+
+// Struktura odesílaných dat
+struct tx_packet
+{
+  uint8_t fail_safe_flag = 0; // Příznak Fail-Safe
+  uint16_t rc_data[NUM_RC_CHANNELS];
+}
+tx_data;
+
+// Struktura přijímaných telemetrických dat (ACK Payload)
+struct rx_packet
+{
+  uint8_t rssi = 0;
+  uint8_t batt_A1 = 255;
+  uint8_t batt_A2 = 255;
+}
+rx_telemetry_data;
+
+// Interval skoku (4500 us / 222 Hz)
+const uint32_t HOP_INTERVAL = 4500;
+uint32_t hop_timer = 0; // Časovač FHSS skoků
+
+// Hlídač totální ztráty signálu
+uint32_t signal_loss_timeout = 0;
+
+#endif // Konec __radio_h__
