@@ -20,6 +20,10 @@
 // The middle dead zone eliminates random ADC noise (depending on the centering quality of the RC gimbals)
 #define DEAD_ZONE  10
 
+// End of transmitter configuration
+//=========================================================================================================
+// Other configurations, variables
+
 // Při změně počtu pinů automaticky spočítá RC kanály
 const uint8_t NUM_RC_CHANNELS = sizeof(pot_pins);
 
