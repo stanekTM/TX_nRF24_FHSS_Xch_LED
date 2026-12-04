@@ -48,11 +48,9 @@ const uint8_t pot_pins[] = {A0, A1, A2, A3, /*A4, A5, A6*/};
 // Pins for nRF24L01+
 #define PIN_CE            9
 #define PIN_CSN           10
-
-// Hardware SPI pins
-//          MOSI          11
-//          MISO          12
-//          SCK           13
+//          MOSI          11 Hardware SPI
+//          MISO          12 Hardware SPI
+//          SCK           13 Hardware SPI
 ```
 Other configurations in the [**config.h**](TX_nRF24_FHSS_Xch_LED/config.h) file
 ```cpp
