@@ -9,8 +9,8 @@
 #define TX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage for the transmitter battery
 #define TX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage for the transmitter battery alarm
 
-#define RX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage for the receiver battery
-#define RX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage for the receiver battery alarm
+#define RX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage A1 or A2 for the receiver battery
+#define RX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage A1 or A2 for the receiver battery alarm
 
 // Control range (1000 to 2000 us)
 #define MIN_CONTROL_VAL  1000

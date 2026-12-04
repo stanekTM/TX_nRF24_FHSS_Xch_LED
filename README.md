@@ -11,7 +11,7 @@ Support for DIY RC receivers from this repository [**RX_nRF24_FHSS**](https://gi
 * **Telemetry / Status LED mode**
   * Permanently lights: Normal operation, the signal is fine, and the batteries are charged.
   * Rapid flashing (100 ms): Signal loss.
-  * Medium flashing (300 ms): Low receivers battery voltage A1 or A2.
+  * Medium flashing (300 ms): Low receivers battery A1 or A2 voltage.
   * Slow flashing (800 ms): Low transmitter battery voltage.
 
 ### Calibration
@@ -58,8 +58,8 @@ Other configurations in the [**config.h**](TX_nRF24_FHSS_Xch_LED/config.h) file
 #define TX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage for the transmitter battery
 #define TX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage for the transmitter battery alarm
 
-#define RX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage for the receiver battery
-#define RX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage for the receiver battery alarm
+#define RX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage A1 or A2 for the receiver battery
+#define RX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage A1 or A2 for the receiver battery alarm
 
 // Control range (1000 to 2000 us)
 #define MIN_CONTROL_VAL  1000

@@ -9,7 +9,7 @@ void read_batt()
     low_batt_flag_tx = true;
   }
   
-  // Pokud napětí přijímače A1 nebo A2 klesne, uzamkneme stav vybité baterie
+  // Pokud napětí A1 nebo A2 přijímače klesne, uzamkneme stav vybité baterie
   uint8_t rx_batt_limit = (256.0 / RX_BATTERY_VOLTAGE) * RX_MONITORED_VOLTAGE;
   
   if (rx_telemetry_data.batt_A1 <= rx_batt_limit || rx_telemetry_data.batt_A2 <= rx_batt_limit)
