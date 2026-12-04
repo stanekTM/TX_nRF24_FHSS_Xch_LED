@@ -12,6 +12,9 @@
 #define RX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage A1 or A2 for the receiver battery
 #define RX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage A1 or A2 for the receiver battery alarm
 
+//*********************************
+// Other configurations, variables
+//*********************************
 // Control range (1000 to 2000 us)
 #define MIN_CONTROL_VAL  1000
 #define MID_CONTROL_VAL  1500
@@ -19,10 +22,6 @@
 
 // The middle dead zone eliminates random ADC noise (depending on the centering quality of the RC gimbals)
 #define DEAD_ZONE  10
-
-// End of transmitter configuration
-//=========================================================================================================
-// Other configurations, variables
 
 // Při změně počtu pinů automaticky spočítá RC kanály
 const uint8_t NUM_RC_CHANNELS = sizeof(pot_pins);
