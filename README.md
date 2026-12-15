@@ -10,6 +10,7 @@ Support for DIY RC receivers from this repository [**RX_nRF24_FHSS**](https://gi
 * **RC channels** from 2 to 7 with 16-bit resolution (1000–2000 us).
 * **Telemetry / Status LED mode**
   * Permanently lights: Normal operation, the signal is fine, and the batteries are charged.
+  * It turns off for 2000 ms: Fail-Safe Save Confirmation.
   * Rapid flashing (100 ms): Signal loss.
   * Medium flashing (300 ms): Low receivers battery A1 or A2 voltage.
   * Slow flashing (800 ms): Low transmitter battery voltage.
@@ -24,7 +25,7 @@ Support for DIY RC receivers from this repository [**RX_nRF24_FHSS**](https://gi
 * To reverse the desired channel, hold the joystick in the end position and turn on the RC transmitter (saved to eeprom).
 ### Save Fail-Safe mode
 * Normal operation with the RC transmitter switched on.
-* By pressing the calibration button, we saves the Fail-Safe positions for the servos into the receiver.
+* Holding the calibration button for at least 2 seconds saves the Fail-Safe positions for the servos to the receiver.
 
 ## Supported hardware
 * Transceiver Nordic Semiconductor nRF24L01+.
