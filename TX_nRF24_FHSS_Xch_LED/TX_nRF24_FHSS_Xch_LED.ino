@@ -21,13 +21,12 @@ Support for DIY RC receivers from this repository https://github.com/stanekTM/RX
 #include "radio.h"
 #include "pins.h"
 
-// Prototypy všech funkcí na začátku, aby je smyčka správně viděla
+// Prototypy všech funkcí z vedlejších souborů, aby je kompilátor viděl v setup() i loop()
 void radio_init();
 void manage_rf_link();
 void read_pots();
 void calibrate_reverse_pots();
 void read_batt();
-void blink(const uint8_t pin, uint32_t interval);
 
 //***************************************
 // Hlavní konfigurace systému při startu
@@ -76,17 +75,36 @@ void loop()
   // Měření napětí baterií
   read_batt();
   
-  // Po stisku tlačítka aktivujeme příznak Fail-Safe a uložíme aktuální čas
+  //====================================
+  // Funkce aktivace příznaku Fail-Safe
+  //====================================
+  static bool fs_btn_held = false; // Pamatuje si, zda už tlačítko držíme
+  
   if (digitalRead(PIN_BTN_CALIB_FS) == LOW)
   {
-    tx_data.fail_safe_flag = 1;
-    fail_safe_timer = millis();
+    // Při prvním stisku tlačítka uložíme čas začátku držení
+    if (!fs_btn_held)
+    {
+      fs_btn_held = true;
+      fail_safe_timer = millis();
+    }
+    // Pokud držíme tlačítko alespoň 2 sekundy (2000 ms) a Fail-Safe ještě neběží, aktivujeme ho
+    else if (tx_data.fail_safe_flag == 0 && (millis() - fail_safe_timer >= 2000))
+    {
+      tx_data.fail_safe_flag = 1;
+      fail_safe_timer = millis(); // Spustí 2sekundový odpočet odesílání do přijímače
+    }
   }
+  // Po uvolnění tlačítka vynulujeme příznak držení
+  else fs_btn_held = false;
+  
   // Pokud příznak Fail-Safe běží a uplynuly 2 sekundy (2000 ms), vypneme ho
-  if (millis() - fail_safe_timer >= 2000) tx_data.fail_safe_flag = 0;
+  if (tx_data.fail_safe_flag == 1 && (millis() - fail_safe_timer >= 2000)) tx_data.fail_safe_flag = 0;
   
   /*
+  //==============================
   // Výpis dat na sériový monitor
+  //==============================
   if (millis() - serial_print_timer >= 200)
   {
     serial_print_timer = millis();
@@ -99,12 +117,4 @@ void loop()
     }
   }
   */
-}
-
-//*****************************************************
-// Funkce pro blikání LED diody bez zpoždění procesoru
-//*****************************************************
-void blink(const uint8_t pin, uint32_t interval)
-{
-  digitalWrite(pin, (millis() / interval) % 2); // Zbytek po dělení časem (millis) určuje stav zapnuto/vypnuto
 }

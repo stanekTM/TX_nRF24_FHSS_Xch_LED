@@ -19,7 +19,7 @@ uint8_t fhss_index = 0; // Ukazatel na aktuálně používaný RF kanál z tabul
 // Struktura odesílaných dat
 struct tx_packet
 {
-  uint8_t fail_safe_flag = 0; // Příznak Fail-Safe
+  uint8_t fail_safe_flag = 0; // Příznak pro uložení pozice Fail-Safe v přijímači
   uint16_t rc_data[NUM_RC_CHANNELS];
 }
 tx_data;
@@ -39,5 +39,13 @@ uint32_t hop_timer = 0; // Časovač FHSS skoků
 
 // Hlídač totální ztráty signálu
 uint32_t signal_loss_timeout = 0;
+
+//**************************************
+// Pomocná funkce pro blikání LED diody
+//**************************************
+inline void blink(const uint8_t pin, uint32_t interval)
+{
+  digitalWrite(pin, (millis() / interval) % 2); // Zbytek po dělení časem (millis) určuje stav zapnuto/vypnuto
+}
 
 #endif // Konec __radio_h__
