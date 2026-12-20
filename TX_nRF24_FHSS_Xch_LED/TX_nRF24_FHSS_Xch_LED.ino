@@ -78,7 +78,8 @@ void loop()
   //====================================
   // Funkce aktivace příznaku Fail-Safe
   //====================================
-  static bool fs_btn_held = false; // Pamatuje si, zda už tlačítko držíme
+  static bool fs_btn_held = false;  // Pamatuje si, zda už tlačítko držíme
+  static bool fs_triggered = false; // Pamatuje si, zda už při tomto stisku Fail-Safe proběhl
   
   if (digitalRead(PIN_BTN_CALIB_FS) == LOW)
   {
@@ -88,15 +89,20 @@ void loop()
       fs_btn_held = true;
       fail_safe_timer = millis();
     }
-    // Pokud držíme tlačítko alespoň 2 sekundy (2000 ms) a Fail-Safe ještě neběží, aktivujeme ho
-    else if (tx_data.fail_safe_flag == 0 && (millis() - fail_safe_timer >= 2000))
+    // Pokud držíme tlačítko alespoň 2 sekundy (2000 ms) a akce ještě neproběhla, aktivujeme Fail-Safe
+    else if (!fs_triggered && tx_data.fail_safe_flag == 0 && (millis() - fail_safe_timer >= 2000))
     {
+      fs_triggered = true;        // Zablokuje opakované spuštění během stejného stisku
       tx_data.fail_safe_flag = 1;
       fail_safe_timer = millis(); // Spustí 2sekundový odpočet odesílání do přijímače
     }
   }
-  // Po uvolnění tlačítka vynulujeme příznak držení
-  else fs_btn_held = false;
+  // Po uvolnění tlačítka vynulujeme oba příznaky pro další použití
+  else
+  {
+    fs_btn_held = false;
+    fs_triggered = false;
+  }
   
   // Pokud příznak Fail-Safe běží a uplynuly 2 sekundy (2000 ms), vypneme ho
   if (tx_data.fail_safe_flag == 1 && (millis() - fail_safe_timer >= 2000)) tx_data.fail_safe_flag = 0;
