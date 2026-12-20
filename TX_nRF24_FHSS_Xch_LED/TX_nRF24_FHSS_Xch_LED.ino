@@ -92,7 +92,7 @@ void loop()
     // Pokud držíme tlačítko alespoň 2 sekundy (2000 ms) a akce ještě neproběhla, aktivujeme Fail-Safe
     else if (!fs_triggered && tx_data.fail_safe_flag == 0 && (millis() - fail_safe_timer >= 2000))
     {
-      fs_triggered = true;        // Zablokuje opakované spuštění během stejného stisku
+      fs_triggered = true; // Zablokuje opakované spuštění během stejného stisku
       tx_data.fail_safe_flag = 1;
       fail_safe_timer = millis(); // Spustí 2sekundový odpočet odesílání do přijímače
     }

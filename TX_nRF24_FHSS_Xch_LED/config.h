@@ -6,11 +6,14 @@
 #include "pins.h"
 
 // Setting the transmitter and receiver battery alarm for the status LED
-#define TX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage for the transmitter battery
-#define TX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage for the transmitter battery alarm
+#define TX_BATTERY_VOLTAGE    4.2  // Maximum nominal voltage of the transmitter battery (e.g., 1S LiPo)
+#define TX_MONITORED_VOLTAGE  3.45 // Minimum transmitter battery voltage to trigger the alarm
 
-#define RX_BATTERY_VOLTAGE    4.2  // Set the maximum rated voltage A1 or A2 for the receiver battery
-#define RX_MONITORED_VOLTAGE  3.45 // Set the minimum voltage A1 or A2 for the receiver battery alarm
+#define RX_BATTERY_VOLTAGE_A1    4.2  // Maximum rated voltage of the A1 receiver battery (e.g., 1S LiPo)
+#define RX_MONITORED_VOLTAGE_A1  3.45 // Minimum voltage of receiver battery A1 for triggering the alarm
+
+#define RX_BATTERY_VOLTAGE_A2    8.4  // Maximum rated voltage of the A2 receiver battery (e.g., 2S LiPo)
+#define RX_MONITORED_VOLTAGE_A2  6.9  // Minimum voltage of receiver battery A2 for triggering the alarm
 
 //*********************************
 // Other configurations, variables

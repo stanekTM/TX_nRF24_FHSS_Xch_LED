@@ -3,19 +3,41 @@
 //***********************
 void read_batt()
 {
-  // Pokud napětí vysílače klesne, uzamkneme stav vybité baterie
-  if (analogRead(PIN_BATTERY) <= (1024.0 / TX_BATTERY_VOLTAGE) * TX_MONITORED_VOLTAGE)
+  static uint32_t tx_batt_timer = 0;   // Časovač pro pravidelné měření baterie vysílače (100 ms)
+  static uint8_t low_batt_counter = 0; // Počítadlo po sobě jdoucích nízkých měření
+  
+  // Měření napětí vysílače každých 100 ms (odfiltruje náhodný šum ADC a krátké proudové špičky)
+  if (millis() - tx_batt_timer >= 100)
   {
-    low_batt_flag_tx = true;
+    tx_batt_timer = millis();
+    
+    // Výpočet limitní hodnoty ADC pro baterii vysílače
+    uint16_t limit_tx_batt = (1024.0 / TX_BATTERY_VOLTAGE) * TX_MONITORED_VOLTAGE;
+    
+    // Uzamkne alarm až při 20 po sobě jdoucích nízkých měřeních (20 × 100 ms = 2 sekundy pod mezí)
+    if ((uint16_t)analogRead(PIN_BATTERY) <= limit_tx_batt)
+    {
+      if (low_batt_counter < 20) low_batt_counter++;
+      else low_batt_flag_tx = true;
+    }
+    else low_batt_counter = 0;
   }
   
-  // Pokud napětí A1 nebo A2 přijímače klesne, uzamkneme stav vybité baterie
-  uint8_t rx_batt_limit = (256.0 / RX_BATTERY_VOLTAGE) * RX_MONITORED_VOLTAGE;
+  // Kontrola napětí baterie A1 přijímače (hodnota je již vyhlazená EMA filtrem v přijímači)
+  uint8_t limit_rx_batt_A1 = (256.0 / RX_BATTERY_VOLTAGE_A1) * RX_MONITORED_VOLTAGE_A1;
   
-  if (rx_telemetry_data.batt_A1 <= rx_batt_limit || rx_telemetry_data.batt_A2 <= rx_batt_limit)
+  // Pokud napětí A1 přijímače klesne, uzamkneme stav vybité baterie
+  if (rx_telemetry_data.batt_A1 <= limit_rx_batt_A1)
   {
     low_batt_flag_rx = true;
   }
   
-  //Serial.println(low_batt_flag_rx);
+  // Kontrola napětí baterie A2 přijímače (pokud není A2 aktivní, přijímač posílá 255)
+  uint8_t limit_rx_batt_A2 = (256.0 / RX_BATTERY_VOLTAGE_A2) * RX_MONITORED_VOLTAGE_A2;
+  
+  // Pokud napětí A2 přijímače klesne, uzamkneme stav vybité baterie
+  if (rx_telemetry_data.batt_A2 <= limit_rx_batt_A2)
+  {
+    low_batt_flag_rx = true;
+  }
 }
